@@ -1,0 +1,113 @@
+{
+  "info": {
+    "_postman_id": "a7f2b910-4c11-4d8e-9b22-fuelroute0001",
+    "name": "Fuel Route Optimizer API",
+    "description": "Postman collection for the Django REST Framework Fuel Route Optimizer API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/health/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "health", ""]
+        }
+      }
+    },
+    {
+      "name": "Optimize Route - New York, NY to Chicago, IL",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Chicago, IL\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/optimize-route/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "optimize-route", ""]
+        }
+      }
+    },
+    {
+      "name": "Optimize Route - Los Angeles, CA to Dallas, TX",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Los Angeles, CA\",\n  \"finish\": \"Dallas, TX\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/optimize-route/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "optimize-route", ""]
+        }
+      }
+    },
+    {
+      "name": "Optimize Route - Short Trip (No Stops Needed)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Washington, DC\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/optimize-route/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "optimize-route", ""]
+        }
+      }
+    },
+    {
+      "name": "Optimize Route - Invalid Non-US Location (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Toronto, Canada\",\n  \"finish\": \"Chicago, IL\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/optimize-route/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "optimize-route", ""]
+        }
+      }
+    }
+  ]
+}
